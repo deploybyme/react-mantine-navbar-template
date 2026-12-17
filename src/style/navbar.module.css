@@ -1,0 +1,86 @@
+.unstyleButton{
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    gap: 2;
+    padding: 6px 0;
+    padding: 20px 0;
+    height: 100%;
+    /* background: #00000063; */
+}
+
+.unstyleButton .icon{
+    position: relative;
+    z-index: 1;
+    line-height: 65px;
+    display: block;
+    transition: 0.2s;
+}
+
+.unstyleButton.active .icon{
+    transform: translateY(-35px);
+}
+
+
+.unstyleButton .text{
+    text-align: center;
+    font-size: 1em;
+    position: absolute;
+    letter-spacing: 0.05em;
+    transition: 0.2s;
+    opacity: 0;
+    transform: translateY(20px);
+    z-index: 1;
+    padding: 5px;
+    color: black;
+    font-weight: 500;
+    border-radius: 12px;
+}
+
+.unstyleButton.active .text{
+    opacity: 1;
+    transform: translateY(10px);
+    color: white;
+}
+
+
+.indicator{
+    position: absolute;
+    top: -29px;
+    height: 55px;
+    width: 55px;
+    background-color: var(--indicator-color, #161A21);
+    border-radius: 50%;
+}
+
+
+.bar{
+    --pad: 32px;   /* Mantine xl padding */
+    --gap: 16px;   /* Mantine Group default gap */
+    --r: 33px;     /* hole radius: circle (32.5px) + transparent ring */
+    --y: -1px;      /* circle center, measured down from the bar's top edge */
+    --x: calc(
+        var(--pad)
+        + (var(--i) + 0.5) * ((100% - 2 * var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n))
+        + var(--i) * var(--gap)
+    );
+    position: relative;
+    isolation: isolate;
+}
+
+.bar::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #161A21;
+    -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 98%, #000 100%);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), transparent 98%, #000 100%);
+}
+
+.bar[data-has-active="false"]::before{
+    -webkit-mask-image: none;
+    mask-image: none;
+}
