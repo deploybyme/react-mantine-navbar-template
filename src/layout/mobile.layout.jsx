@@ -33,6 +33,9 @@ export default function ERP_Mobile_layout({ children }) {
             mx="auto"
             py="xl"
             align="center"
+            justify="center"
+            h={'calc(100dvh - 145px)'}
+            bg={'#f3f3f3'}
           >
             
             {children}
