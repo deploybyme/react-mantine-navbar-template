@@ -28,7 +28,16 @@ export default function ERP_Mobile_layout({ children }) {
       </AppShell.Header>
 
       <AppShell.Main>
-        {children}
+          <Stack
+            w={{ base: "100%", md: "40%", lg: "30%" }}
+            mx="auto"
+            py="xl"
+            align="center"
+          >
+            
+            {children}
+    
+          </Stack>
       </AppShell.Main>
 
       <AppShell.Footer withBorder={false} bg="transparent">
