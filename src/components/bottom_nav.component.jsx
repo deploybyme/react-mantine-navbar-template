@@ -1,6 +1,5 @@
 "use client";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Box, Group, Text, UnstyledButton } from "@mantine/core";
 import style from "@/style/navbar.module.css"
 
@@ -8,6 +7,8 @@ import { MOBILE_NAV, HOME_HREF } from "@/components/data/data";
 
 export default function Bottom_Nav_Component() {
   const pathname = usePathname();
+  const router = useRouter();
+
   const items = MOBILE_NAV;
 
   const isMatch = (item) =>
@@ -41,8 +42,12 @@ export default function Bottom_Nav_Component() {
         return (
           <UnstyledButton
             key={item.href}
-            component={Link}
-            href={item.href}
+            onClick={()=>{
+              if(navigator){
+                navigator.vibrate(50);
+              }
+              router.push(item.href)
+            }}
             className={`${style.unstyleButton} ${active ? style.active : ""}`}
             aria-current={active ? "page" : undefined}
           >
