@@ -52,7 +52,7 @@ npm run dev
 ```
 Open [http://localhost:3000/app/home](http://localhost:3000/app/home) in your browser. For the best view, use your browser's device toolbar (mobile size).
 
-Live Demo: Live Demo https://react-mantine-navbar-template.vercel.app/
+Live Demo: https://react-mantine-navbar-template.vercel.app/
 
 > The navbar only appears on routes under `/app/...`. The root route (`/`) is a plain placeholder page.
 
